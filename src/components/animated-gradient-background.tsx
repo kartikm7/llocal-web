@@ -1,6 +1,19 @@
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import React, { useEffect, useRef } from "react";
+
+const DEFAULT_GRADIENT_COLORS = [
+  "#0A0A0A",
+  "#2979FF",
+  "#FF80AB",
+  "#FF6D00",
+  "#FFD600",
+  "#00E676",
+  "#3D5AFE",
+];
+
+const DEFAULT_GRADIENT_STOPS = [35, 50, 60, 70, 80, 90, 100];
+
 interface AnimatedGradientBackgroundProps {
   /** 
    * Initial size of the radial gradient, defining the starting width. 
@@ -75,31 +88,29 @@ interface AnimatedGradientBackgroundProps {
 const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
   startingGap = 125,
   Breathing = false,
-  gradientColors = [
-    "#0A0A0A",
-    "#2979FF",
-    "#FF80AB",
-    "#FF6D00",
-    "#FFD600",
-    "#00E676",
-    "#3D5AFE"
-  ],
-  gradientStops = [35, 50, 60, 70, 80, 90, 100],
+  gradientColors = DEFAULT_GRADIENT_COLORS,
+  gradientStops = DEFAULT_GRADIENT_STOPS,
   animationSpeed = 0.02,
   breathingRange = 5,
   containerStyle = {},
   topOffset = 0,
   containerClassName = "",
 }) => {
-  const { theme, setTheme } = useTheme()
+  const { theme } = useTheme()
 
-  if (theme == "light") gradientColors[0] = "#FFFFFF"
+  const colors = React.useMemo(
+    () =>
+      theme === "light"
+        ? ["#FFFFFF", ...gradientColors.slice(1)]
+        : gradientColors,
+    [theme, gradientColors]
+  )
 
   // Validation: Ensure gradientStops and gradientColors lengths match
-  if (gradientColors.length !== gradientStops.length) {
+  if (colors.length !== gradientStops.length) {
     throw new Error(
       `GradientColors and GradientStops must have the same length.
-     Received gradientColors length: ${gradientColors.length},
+     Received gradientColors length: ${colors.length},
      gradientStops length: ${gradientStops.length}`
     );
   }
@@ -119,7 +130,7 @@ const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
       width += directionWidth * animationSpeed;
 
       const gradientStopsString = gradientStops
-        .map((stop, index) => `${gradientColors[index]} ${stop}%`)
+        .map((stop, index) => `${colors[index]} ${stop}%`)
         .join(", ");
 
       const gradient = `radial-gradient(${width}% ${width + topOffset}% at 50% 20%, ${gradientStopsString})`;
@@ -134,7 +145,7 @@ const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
     animationFrame = requestAnimationFrame(animateGradient);
 
     return () => cancelAnimationFrame(animationFrame); // Cleanup animation
-  }, [startingGap, Breathing, gradientColors, gradientStops, animationSpeed, breathingRange, topOffset]);
+  }, [startingGap, Breathing, colors, gradientStops, animationSpeed, breathingRange, topOffset]);
 
   return (
     <motion.div

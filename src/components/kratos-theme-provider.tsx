@@ -1,34 +1,23 @@
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
-import { type ThemeProviderProps } from "next-themes/dist/types"
-
-const KratosThemeContext = React.createContext<{
-  theme: string
-  setTheme: (theme: string) => void
-} | null>(null)
+import { ThemeProvider as NextThemesProvider, useTheme, type ThemeProviderProps } from "next-themes"
 
 function ThemeProvider({
   children,
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = React.useState("dark")
-
   return (
-    <KratosThemeContext.Provider value={{ theme, setTheme }}>
-      <NextThemesProvider
-        attribute="class"
-        defaultTheme="system"
-        enableSystem
-        disableTransitionOnChange
-        onChange={(theme) => setTheme(theme || "dark")}
-        {...props}
-      >
-        <ThemeHotkey />
-        {children}
-      </NextThemesProvider>
-    </KratosThemeContext.Provider>
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+      {...props}
+    >
+      <ThemeHotkey />
+      {children}
+    </NextThemesProvider>
   )
 }
 
@@ -46,10 +35,7 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function ThemeHotkey() {
-  const ctx = React.useContext(KratosThemeContext)
-  if (!ctx) return null
-
-  const { theme, setTheme } = ctx
+  const { theme, setTheme } = useTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

@@ -261,14 +261,11 @@ function CodeBlock({
   const isMulti = normalizedFiles.length > 1
   const [activeTab, setActiveTab] = React.useState(normalizedFiles[0]?.filename ?? '')
 
-  // Keep activeTab in sync if files list changes
-  React.useEffect(() => {
-    if (normalizedFiles.length > 0 && !normalizedFiles.some(f => f.filename === activeTab)) {
-      setActiveTab(normalizedFiles[0].filename)
-    }
-  }, [normalizedFiles, activeTab])
+  const currentTab = normalizedFiles.some(f => f.filename === activeTab)
+    ? activeTab
+    : (normalizedFiles[0]?.filename ?? '')
 
-  const activeFile = normalizedFiles.find(f => f.filename === activeTab) ?? normalizedFiles[0]
+  const activeFile = normalizedFiles.find(f => f.filename === currentTab) ?? normalizedFiles[0]
 
   if (normalizedFiles.length === 0) return null
 
@@ -284,7 +281,7 @@ function CodeBlock({
         className='border-border flex items-center justify-between gap-2 border-b'
       >
         {isMulti ? (
-          <Tabs value={activeTab} onValueChange={setActiveTab} className='flex-1'>
+          <Tabs value={currentTab} onValueChange={setActiveTab} className='flex-1'>
             <TabsList variant='line' className='group-data-horizontal/tabs:h-auto'>
               {normalizedFiles.map(file => (
                 <TabsTrigger
