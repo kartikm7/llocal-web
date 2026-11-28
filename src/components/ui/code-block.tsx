@@ -313,7 +313,7 @@ function CodeBlock({
           code={activeFile.code}
           language={activeFile.language}
           showCopy={false}
-          className={activeFile.panelClassName}
+          className={cn(activeFile.panelClassName, "overflow-scroll max-w-full")}
           style={activeFile.paneStyle}
           highlightLines={activeFile.highlightLines}
           highlightClassName={activeFile.highlightClassName}

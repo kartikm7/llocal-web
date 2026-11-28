@@ -13,8 +13,10 @@ export default function KratosLayout({
       enableSystem
       disableTransitionOnChange
     >
-      <KratosNavbar />
-      {children}
+      <div className="font-googleSansCode">
+        <KratosNavbar />
+        {children}
+      </div>
     </KratosThemeProvider>
   )
 }

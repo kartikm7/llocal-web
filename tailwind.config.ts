@@ -96,7 +96,8 @@ const config = {
     },
     fontFamily: {
       poppins: ["var(--font-poppins)"],
-      libre: ["var(--font-libre)"]
+      libre: ["var(--font-libre)"],
+      googleSansCode: ["var(--font-google-sans-code)"]
     }
   },
   plugins: [require("tailwindcss-animate"), require("tailwindcss-motion")],
