@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Baskerville, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Footer, FooterLayout } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
+import { LayoutShell } from "@/components/layout-shell";
 import { Analytics } from "@vercel/analytics/react"
 
 const poppins = Poppins({
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${libre.variable} ${poppins.variable}`}>
@@ -39,9 +38,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
-          {children}
-          <Footer />
+          <LayoutShell>{children}</LayoutShell>
         </ThemeProvider>
         <Analytics />
       </body>
