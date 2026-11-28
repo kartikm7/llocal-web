@@ -173,7 +173,7 @@ function CodeBlockPane({
 
   return (
     <div data-slot='code-block-pane' className={cn('', className)} style={style}>
-      <ScrollArea className='max-h-43.75 *:data-[slot=scroll-area-viewport]:h-auto! *:data-[slot=scroll-area-viewport]:max-h-43.75'>
+      <ScrollArea className='w-full min-w-0 max-h-43.75 *:data-[slot=scroll-area-viewport]:h-auto! *:data-[slot=scroll-area-viewport]:max-h-43.75'>
         {showCopy && <CodeBlockCopyButton code={code} className='absolute top-2 right-2 z-10' />}
         {html ? (
           useLineView ? (
@@ -272,22 +272,22 @@ function CodeBlock({
   return (
     <div
       data-slot='code-block'
-      className={cn('bg-muted/50 border-border overflow-hidden rounded-xl border text-sm', className)}
+      className={cn('bg-muted/50 border-border min-w-0 max-w-full overflow-hidden rounded-xl border text-sm', className)}
       {...props}
     >
       {/* Header */}
       <div
         data-slot='code-block-header'
-        className='border-border flex items-center justify-between gap-2 border-b'
+        className='border-border flex flex-wrap items-center justify-between gap-2 border-b px-1 sm:flex-nowrap'
       >
         {isMulti ? (
-          <Tabs value={currentTab} onValueChange={setActiveTab} className='flex-1'>
-            <TabsList variant='line' className='group-data-horizontal/tabs:h-auto'>
+          <Tabs value={currentTab} onValueChange={setActiveTab} className='min-w-0 flex-1'>
+            <TabsList variant='line' className='max-w-full overflow-x-auto group-data-horizontal/tabs:h-auto'>
               {normalizedFiles.map(file => (
                 <TabsTrigger
                   key={file.filename}
                   value={file.filename}
-                  className='h-auto px-3 py-2 text-xs font-medium'
+                  className='h-auto whitespace-nowrap px-2 py-1.5 text-[11px] font-medium sm:px-3 sm:py-2 sm:text-xs'
                 >
                   {file.filename}
                 </TabsTrigger>
@@ -303,7 +303,12 @@ function CodeBlock({
           </span>
         )}
 
-        {activeFile && <CodeBlockCopyButton code={activeFile.code} className='mr-1 shrink-0' />}
+        {activeFile && (
+          <CodeBlockCopyButton
+            code={activeFile.code}
+            className='mr-1 flex size-9 shrink-0 items-center justify-center sm:size-auto'
+          />
+        )}
       </div>
 
       {/* Code pane – no copy button inside since header already has one */}
@@ -313,7 +318,7 @@ function CodeBlock({
           code={activeFile.code}
           language={activeFile.language}
           showCopy={false}
-          className={cn(activeFile.panelClassName, "overflow-scroll max-w-full")}
+          className={activeFile.panelClassName}
           style={activeFile.paneStyle}
           highlightLines={activeFile.highlightLines}
           highlightClassName={activeFile.highlightClassName}

@@ -1,5 +1,6 @@
 import Dither from "@/components/Dither"
 import CodeBlockMultipleTabs from "@/components/shadcn-studio/code-block/code-block-07"
+import { KratosFeatures } from "@/components/kratos-features"
 import Image from "next/image";
 
 export default function Page() {
@@ -14,8 +15,8 @@ export default function Page() {
   ▀           ███    ███                                                 `
   return (
     <main className="font-mono relative mx-5 flex flex-col items-center overflow-x-hidden border border-y-2 py-20 md:mx-40 md:py-0">
-      <div className="flex w-full min-w-0 flex-col items-center justify-center min-h-[80dvh]">
-        <div className="absolute inset-0 z-[-1] invert dark:invert-0">
+      <div className="relative flex w-full min-w-0 flex-col items-center justify-center min-h-[80dvh]">
+        <div className="absolute inset-0 z-[-1] invert dark:invert-0 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]">
           {<Dither
             // @ts-ignore
             waveColor="#bcbcbc"
@@ -50,9 +51,17 @@ export default function Page() {
           <CodeBlockMultipleTabs />
         </div>
       </div>
-      <div>
-        <Image src="/kratos-demo.png" alt="a screenshot of the llocal software with it's deepblue background" height={800} width={1200} className="border-2 mx-auto motion-preset-focus motion-delay-1500 motion-duration-2000 motion-ease-in-out w-[95%]" quality={100} />
+      <div className="w-full">
+        <Image
+          src="/kratos-demo.png"
+          alt="Kratos running in the terminal"
+          height={1080}
+          width={1920}
+          className="mx-auto h-auto w-full max-w-4xl border border-foreground/20 motion-preset-focus motion-delay-1500 motion-duration-2000 motion-ease-in-out"
+          quality={100}
+        />
       </div>
+      <KratosFeatures />
     </main >
   )
 }
