@@ -1,19 +1,15 @@
 import { CodeBlock } from '@/components/ui/code-block'
 
-const pnpm = `pnpm dlx shadcn@latest add @ss-components/code-block-06`
-const npm = `npx shadcn@latest add @ss-components/code-block-06`
-const yarn = `yarn shadcn@latest add @ss-components/code-block-06`
-const bun = `bunx --bun shadcn@latest add @ss-components/code-block-06`
+const windows = `irm https://raw.githubusercontent.com/kartikm7/kratos/refs/heads/main/scripts/install/install.ps1 | iex`
+const unix = `curl -sS https://raw.githubusercontent.com/kartikm7/kratos/refs/heads/main/scripts/install/install.sh | bash`
 
 const CodeBlockMultipleTabs = () => {
   return (
     <CodeBlock
-      className='w-full max-w-xl'
+      className='w-full max-w-xl rounded-none text-left self-center bg-background'
       files={[
-        { filename: 'pnpm', code: pnpm, language: 'bash' },
-        { filename: 'npm', code: npm, language: 'bash' },
-        { filename: 'yarn', code: yarn, language: 'bash' },
-        { filename: 'bun', code: bun, language: 'bash' }
+        { filename: 'windows', code: windows, language: 'bash' },
+        { filename: 'mac/linux', code: unix, language: 'bash' }
       ]}
     />
   )
