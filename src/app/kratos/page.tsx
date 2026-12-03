@@ -2,17 +2,9 @@ import Dither from "@/components/Dither"
 import CodeBlockMultipleTabs from "@/components/shadcn-studio/code-block/code-block-07"
 import { KratosFeatures } from "@/components/kratos-features"
 import { KratosDemo } from "@/components/kratos-demo"
+import { KratosAscii } from "@/components/kratos-ascii"
 
 export default function Page() {
-  const ascii = `   ▄█   ▄█▄    ▄████████    ▄████████     ███      ▄██████▄     ▄████████
-  ███ ▄███▀   ███    ███   ███    ███ ▀█████████▄ ███    ███   ███    ███
-  ███▐██▀     ███    ███   ███    ███    ▀███▀▀██ ███    ███   ███    █▀ 
- ▄█████▀     ▄███▄▄▄▄██▀   ███    ███     ███   ▀ ███    ███   ███       
-▀▀█████▄    ▀▀███▀▀▀▀▀   ▀███████████     ███     ███    ███ ▀███████████
-  ███▐██▄   ▀███████████   ███    ███     ███     ███    ███          ███
-  ███ ▀███▄   ███    ███   ███    ███     ███     ███    ███    ▄█    ███
-  ███   ▀█▀   ███    ███   ███    █▀     ▄████▀    ▀██████▀   ▄████████▀ 
-  ▀           ███    ███                                                 `
   return (
     <main className="font-mono relative mx-5 flex flex-col items-center overflow-x-hidden border border-y-2 py-20 md:mx-40 md:py-0">
       <div className="relative flex w-full min-w-0 flex-col items-center justify-center min-h-[80dvh]">
@@ -42,10 +34,7 @@ export default function Page() {
         </div>
         <div className="dark:text-[#ffa500] flex w-full min-w-0 flex-col items-center gap-6 px-4 md:px-0" >
           <div className="w-full min-w-0 text-center space-y-6">
-            <div className="kratos-ascii relative mx-auto w-fit max-w-full">
-              <pre className="relative whitespace-pre leading-none overflow-hidden">{ascii}</pre>
-              <pre aria-hidden className="pointer-events-none absolute whitespace-pre leading-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -mx-5 my-5 opacity-50 overflow-hidden select-none">{ascii}</pre>
-            </div>
+            <KratosAscii className="mx-auto max-w-[924px]" />
             <h2>aims to assist not replace</h2>
           </div>
           <CodeBlockMultipleTabs />
