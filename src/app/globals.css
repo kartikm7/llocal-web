@@ -113,3 +113,16 @@
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
 }
+
+/* Kratos ASCII art: size with font-size instead of zoom so it behaves
+   consistently across mobile browsers. 50 ≈ 73 chars × 0.6em + margin. */
+.kratos-ascii {
+  font-size: min(16px, calc((100vw - 72px) / 50));
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .kratos-ascii {
+    font-size: min(16px, calc((100vw - 320px) / 50));
+  }
+}

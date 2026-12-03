@@ -1,7 +1,7 @@
 import Dither from "@/components/Dither"
 import CodeBlockMultipleTabs from "@/components/shadcn-studio/code-block/code-block-07"
 import { KratosFeatures } from "@/components/kratos-features"
-import Image from "next/image";
+import { KratosDemo } from "@/components/kratos-demo"
 
 export default function Page() {
   const ascii = `   ▄█   ▄█▄    ▄████████    ▄████████     ███      ▄██████▄     ▄████████
@@ -42,7 +42,7 @@ export default function Page() {
         </div>
         <div className="dark:text-[#ffa500] flex w-full min-w-0 flex-col items-center gap-6 px-4 md:px-0" >
           <div className="w-full min-w-0 text-center space-y-6">
-            <div className="relative mx-auto w-fit max-w-full [zoom:0.4] sm:[zoom:0.6] md:[zoom:0.58] lg:[zoom:0.8]">
+            <div className="kratos-ascii relative mx-auto w-fit max-w-full">
               <pre className="relative whitespace-pre leading-none overflow-hidden">{ascii}</pre>
               <pre aria-hidden className="pointer-events-none absolute whitespace-pre leading-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -mx-5 my-5 opacity-50 overflow-hidden select-none">{ascii}</pre>
             </div>
@@ -52,14 +52,7 @@ export default function Page() {
         </div>
       </div>
       <div className="w-full">
-        <Image
-          src="/kratos-demo.png"
-          alt="Kratos running in the terminal"
-          height={1080}
-          width={1920}
-          className="mx-auto h-auto w-full max-w-4xl border border-foreground/20 motion-preset-focus motion-delay-1500 motion-duration-2000 motion-ease-in-out"
-          quality={100}
-        />
+        <KratosDemo />
       </div>
       <KratosFeatures />
     </main >
