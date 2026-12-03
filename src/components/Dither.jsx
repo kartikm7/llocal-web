@@ -133,7 +133,9 @@ void main() {
   f += ring * 0.55;
   f = (f - 0.5) * uContrast + 0.5 + uBrightness;
   float show = clamp((uIntro * uReach - length(uv)) / 0.45, 0.0, 1.0);
-  float centerDist = length(uv * vec2(0.7, 1.05));
+  // Wider than tall so the cleared area can fit a wide wordmark without
+  // having to erase the whole height of the hero.
+  float centerDist = length(uv * vec2(0.4, 1.0));
   float centerMask = uCenterRadius > 0.0
     ? smoothstep(uCenterRadius, uCenterRadius + max(uCenterFeather, 0.001), centerDist)
     : 1.0;

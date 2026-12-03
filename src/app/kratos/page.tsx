@@ -30,6 +30,8 @@ export default function Page() {
             clickRipple
             intro
             disableAnimation={false}
+            centerRadius={0.38}
+            centerFeather={0.12}
           />}
         </div>
         <div className="dark:text-[#ffa500] flex w-full min-w-0 flex-col items-center gap-6 px-4 md:px-0" >
