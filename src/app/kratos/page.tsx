@@ -30,7 +30,7 @@ export default function Page() {
             clickRipple
             intro
             disableAnimation={false}
-            centerRadius={0.38}
+            centerRadius={0.33}
             centerFeather={0.12}
           />}
         </div>
